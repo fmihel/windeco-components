@@ -1,9 +1,0 @@
-dev
-node_modules
-.vscode
-test
-.eslintignore
-.gitignore
-.eslintrs.js
-webpack.config.js
-webpack.config.dev.js
