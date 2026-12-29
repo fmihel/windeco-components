@@ -1,0 +1,19 @@
+@use "sass:map";
+@use "sass:meta";
+@use "sass:color";
+@use "sass:list";
+@use './screen.scss';
+
+
+@each $key, $width in screen.$names {
+    .hide-less-#{$key}{
+        @include screen.less-than($key){
+            display: none !important;
+        }
+    }
+    .hide-more-#{$key}{
+        @include screen.more-than($key){
+            display: none !important;
+        }
+    }
+}

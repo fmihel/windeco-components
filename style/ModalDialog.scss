@@ -1,0 +1,82 @@
+@use './utils/scrollbar.scss';
+
+@mixin define() {
+    .modal-dialog {
+        [modal-workplace] {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--size);
+
+            [modal-panel] {
+                overflow: hidden;
+                flex: 1 1 auto;
+                height: 100%;
+
+                display: flex;
+                flex-direction: column;
+
+                border-radius: 0.25rem;
+                border: 1px solid var(--border-low);
+
+                [dialog-content] {
+                    flex: 1 1 auto;
+                    padding: 0.5rem;
+                    overflow: auto;
+                    @include scrollbar.define();
+                }
+
+                >.toolbar {
+                    min-height: 3.2rem;
+                    padding: 1rem;
+                    padding-left: 1rem;
+                    
+                    
+                    >[caption]{
+                        
+                    }
+                    [btns]{
+                        >*{
+                            margin-left: var(--gap);
+                        }
+                    }
+                    &[toolbar="top"] {
+                        border-bottom: 1px solid var(--border);
+                        padding-right: 0rem;
+                        [caption]{
+                            color:var(--color-high);
+                            font-size: 1.2rem;
+                        }
+                        [btns]{
+                            
+                        }
+                    }
+                    &[toolbar="bottom"] {
+                        border-top: 1px solid var(--border);
+                        padding-right: 0.5rem;
+                    }
+
+                }
+            }
+        }
+
+        
+        &[small]{
+            [modal-workplace]{
+                [modal-panel]{
+                    max-width:400px;
+                    max-height: 300px;
+                }
+            }
+        }
+
+        &[middle]{
+            [modal-workplace]{
+                [modal-panel]{
+                    max-width:600px;
+                }
+            }
+        }
+
+    }
+}

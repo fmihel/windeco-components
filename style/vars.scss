@@ -1,0 +1,72 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:color";
+
+@use "./utils/define-vars.scss";
+
+ @mixin define() {
+        $vars: (
+            "size": 2.4rem,
+            "ctrl": 2rem,
+            "gap": 0.2rem,
+
+            "ident": 0.5rem,
+            "radius": 0.25rem,
+            "padding": 0.5rem,
+            "margin": 0.5rem,
+
+            "05gap": 0.1rem,
+            "2gap": 0.4rem,
+            "3gap": 0.6rem,
+            "4gap": 0.8rem,
+
+            "2padding": 1rem,
+            "3padding": 1.5rem,
+            "2margin": 1rem,
+            "3margin": 1.5rem,
+
+            "bg": #faf9f5,
+            "color": #626d82,
+            "border": #cbd0dd,
+            "outline": #a2daff,
+            "panel": #ffffff,
+            "header": #0f111a,
+            "edit": white,
+
+            "hover": #eff2f6,
+            "hover-color": #363a42,
+
+            "select": #0d6efd,
+            "select-color": white,
+
+            "bg-high": #f1f1f1,
+            "bg-low": #e4e4e4,
+            "color-high": rgb(0, 0, 0),
+            "color-low": #a7a7a7,
+
+            "border-high": #4c5a81,
+            "border-low": #d8ddeb,
+
+            "primary": #0d6efd,
+            "primary-color": white,
+
+            "secondary": #6c757d,
+            "secondary-color": white,
+
+            "success": #157347,
+            "success-color": white,
+
+            "danger": rgb(206, 32, 32),
+            "danger-color": white,
+
+            "warning": #ffc107,
+            "warning-color": black,
+
+            "info": #0dcaf0,
+            "info-color": black
+        );
+
+        
+
+    @include define-vars.static($vars);
+}

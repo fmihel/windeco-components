@@ -1,0 +1,17 @@
+@mixin bold($color:var(--color)){
+    text-shadow: 0px 0px 1px $color;
+}
+@mixin no-bold(){
+    text-shadow: none;
+}
+
+
+[bold],.bold{
+    @include bold();
+}
+
+
+
+[no-bold],.no-bold{
+    @include no-bold();
+}

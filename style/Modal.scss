@@ -1,0 +1,37 @@
+@mixin define($args...) {
+    .modal {
+        // &[state="hide"] {
+        //     display: none !important;
+        // }
+
+        // &[state="show"] {
+        //     display: "block";
+        // }
+
+        >[shadow] {
+            background-color: rgb(0, 0, 0);
+            opacity: 0.3;
+
+            animation: 0.2s shadow-show ease-in;
+        }
+        >[modal-workplace] {
+            display: flex;
+        }
+    }
+
+    @keyframes shadow-show {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 0.3;
+        }
+    }
+
+    .invisible-shadow,[invisible-shadow]{
+        >[shadow]{
+            visibility: hidden;
+        }
+    }
+}

@@ -1,0 +1,10 @@
+@mixin define() {
+    // .extend-modal{
+    //     [modal-content]{
+    //         justify-content: flex-end;
+    //     }
+    // }
+    [modal-panel] {
+        background-color: var(--panel);
+    }
+}

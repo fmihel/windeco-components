@@ -1,0 +1,25 @@
+@use '../style/utils/bold.scss';
+
+@mixin define() {
+    .description {
+        // margin-bottom: calc(var(--gap) * 4);
+        // font-size: 1.0rem;
+        // font-style: italic;
+        // @include bold.bold();        
+        padding: var(--padding);
+        padding-top:var(--4gap);
+        padding-bottom:var(--4gap);
+        margin-bottom: var(--3gap);
+
+        [caption] {
+            margin-bottom: var(--gap);
+        }
+        
+        // background-color: var(--info);
+        color:var(--info-color);
+        // border:1px solid var(--border);
+        border-radius: var(--radius);
+
+
+    }
+}

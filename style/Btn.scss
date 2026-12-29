@@ -1,0 +1,54 @@
+@use "./colors.scss";
+
+@mixin define() {
+    .btn {
+        height: var(--size);
+        min-width: var(--size);
+
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+
+        border: 1px solid var(--border);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: var(--radius);
+
+        [icon] {
+            padding-top: 3px;
+        }
+        [gap] {
+            width: var(--gap);
+            min-width: var(--gap);
+        }
+
+        &:hover:not([disabled]) {
+            //filter: brightness(250%);
+            background-color: var(--hover);
+            cursor: pointer;
+        }
+
+        &[disabled] {
+            opacity: 0.5;
+        }
+
+        &.flat,
+        &[flat] {
+            &:hover {
+                background-color: rgba(0, 0, 0, 0);
+                filter: brightness(150%);
+            }
+        }
+        &[ctrl]{
+            height: var(--ctrl);
+        }
+        @include colors.define() using($class) {
+            &.flat,
+            &[flat] {
+                border-color: var(--#{$class});
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+@mixin define() {
+    .text {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background-color: var(--edit);
+        color: var(--color-high);
+        resize: none;   
+        padding: var(--ident);
+
+        
+        &:focus {
+            outline:2px solid  var(--outline);
+        }
+    }
+}

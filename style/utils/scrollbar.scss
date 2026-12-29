@@ -1,0 +1,146 @@
+@use "sass:meta";
+
+:root{
+  --sb-track:var(--bg);
+  --sb-thumb:var(--bg-high);
+  --sb-thumb-hover:var(--border);
+  --sb-size: 0.8rem;
+}
+
+/// Настраиваемый скроллбар со скруглением и эффектом прозрачности вне активности
+/// @param {Length} $width [8px] - Ширина/высота скроллбара
+/// @param {Color} $track-color [#f1f1f1] - Базовый цвет подложки
+/// @param {Color} $thumb-color [#888] - Базовый цвет ползунка
+/// @param {Color} $arrow-color [#555] - Цвет стрелочек
+/// @param {Length} $radius [4px] - Радиус скругления
+/// @param {Number} $track-opacity [0.3] - Прозрачность подложки в покое (от 0 до 1)
+/// @param {Number} $thumb-opacity [0.4] - Прозрачность ползунка в покое (от 0 до 1)
+/// 
+@mixin custom-scrollbar(
+  $width: 8px,
+  $track-color: #f1f1f1,
+  $thumb-color: #888,
+  $arrow-color: #555,
+  $radius: 4px,
+  $track-opacity: 0.3,
+  $thumb-opacity: 0.4
+) {
+  // Получаем цвета с заданной прозрачностью для состояния покоя
+  $track-idle: rgba($track-color, $track-opacity);
+  $thumb-idle: rgba($thumb-color, $thumb-opacity);
+
+  // Firefox: плавное изменение цвета
+  scrollbar-width: thin;
+  scrollbar-color: $thumb-idle $track-idle;
+  transition: scrollbar-color 0.3s ease;
+
+  &:hover {
+    scrollbar-color: $thumb-color $track-color;
+  }
+
+  // WebKit браузеры (Chrome, Safari, Edge)
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track-idle;
+    border-radius: $radius;
+    transition: background-color 0.3s ease;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-idle;
+    border-radius: $radius;
+    transition: background-color 0.3s ease;
+    
+    &:hover {
+      background: darken($thumb-color, 10%) !important;
+    }
+  }
+
+  &::-webkit-scrollbar-button {
+    display: block;
+    background-color: $track-idle;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 12px;
+    width: 12px;
+    border-radius: $radius;
+    opacity: $thumb-opacity; // Используем прозрачность ползунка для стрелочек
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    
+    &:vertical:decrement {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100' fill='#{url-encode($arrow-color)}'><polygon points='50,20 20,80 80,80'/></svg>");
+    }
+    &:vertical:increment {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100' fill='#{url-encode($arrow-color)}'><polygon points='50,80 20,20 80,20'/></svg>");
+    }
+    &:horizontal:decrement {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100' fill='#{url-encode($arrow-color)}'><polygon points='20,50 80,20 80,80'/></svg>");
+    }
+    &:horizontal:increment {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100' fill='#{url-encode($arrow-color)}'><polygon points='80,50 20,20 20,80'/></svg>");
+    }
+  }
+
+  // Возвращаем полную видимость при наведении на блок
+  &:hover {
+    &::-webkit-scrollbar-track {
+      background: $track-color;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: $thumb-color;
+    }
+    &::-webkit-scrollbar-button {
+      background-color: $track-color;
+      opacity: 1;
+    }
+  }
+}
+
+// Вспомогательная функция для перевода цвета в HEX для SVG
+@function url-encode($color) {
+  @return "%23" + str-slice(ie-hex-str($color), 4);
+}
+
+
+@mixin define(
+    $bg: var(--sb-track),
+    $size: var(--sb-size),
+    $thumb: var(--sb-thumb),
+    $hover: var(--sb-thumb-hover)
+) {
+    // @include custom-scrollbar();
+    &::-webkit-scrollbar-track {
+        background-color: $bg;
+        border-right: 1px solid $bg;
+    }
+
+    &::-webkit-scrollbar {
+        background-color: $bg;
+        width: $size;
+        height: $size;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: $thumb;
+        border: 1px solid $thumb;
+
+        //@include transition(background-color 2s);
+        &:hover {
+            //@include transition(background-color 2s);
+            background-color: $hover;
+            border: 1px solid $hover;
+        }
+    }
+    &::-webkit-scrollbar-corner {
+        background-color: $bg;
+    }
+}
+
+
+.scrollbar,[scrollbar] {
+    @include define();
+}

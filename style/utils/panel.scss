@@ -1,0 +1,44 @@
+@use "./stretch.scss";
+
+.panel,
+[panel] {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-content: stretch;
+    align-items: center;
+
+    min-height: calc((var(--gap) * 2) + var(--size));
+    min-width: calc((var(--gap) * 2) + var(--size));
+
+    padding-top: var(--gap);
+    padding-bottom: var(--gap);
+
+    // border:1px solid gray;
+    & [vert] {
+        flex-direction: column;
+        padding-top: 0px;
+        padding-bottom: 0px;
+    }
+
+    & [horiz] {
+        flex-direction: row;
+
+        &[left] {
+            justify-content: flex-start;
+        }
+        &[center] {
+            justify-content: center;
+        }
+        &[right] {
+            justify-content: flex-end;
+        }
+    }
+
+    &[gap] {
+        > *:not(:last-child) {
+            margin-right: var(--gap);
+        }
+    }
+}

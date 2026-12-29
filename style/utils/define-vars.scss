@@ -1,0 +1,45 @@
+@use "sass:list";
+@use "sass:map";
+
+@mixin static($vars, $outer: ":root") {
+    // Интерполяция #{$outer} превращает строку в реальный CSS-селектор
+    #{$outer} {
+        @each $name, $value in $vars {
+            --#{$name}: #{$value};
+        }
+    }
+}
+
+@mixin dynamic($vars, $classes: (), $outer: ":root") {
+    #{$outer} {
+        // Определяем количество тем на основе переданных классов (+1 для базовой темы)
+        $total-themes: list.length($classes) + 1;
+
+        // 1. Генерируем базовые переменные (без класса)
+        // Они берут ПОСЛЕДНЕЕ значение из списка (например, 2-й элемент, если передан 1 класс)
+        @each $varName, $values in $vars {
+            @if list.length($values) >= $total-themes {
+                --#{$varName}: #{list.nth($values, $total-themes)};
+            } @else {
+                // Фолбэк: если значений меньше, берем самое первое доступное
+                // --#{$varName}: #{list.nth($values, 1)};
+            }
+        }
+
+        // 2. Генерируем переменные для каждого указанного класса
+        @if list.length($classes) > 0 {
+            @for $i from 1 through list.length($classes) {
+                $className: list.nth($classes, $i);
+
+                &.#{$className} {
+                    @each $varName, $values in $vars {
+                        // Индекс значения в списке $values соответствует индексу класса $i
+                        @if list.length($values) >= $i {
+                            --#{$varName}: #{list.nth($values, $i)};
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

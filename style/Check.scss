@@ -1,0 +1,38 @@
+@mixin define() {
+    .check {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        height: var(--ctrl);
+        max-width: var(--ctrl);
+        width: var(--ctrl);
+        background-color: var(--edit);
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+
+        &:not([disabled]) {
+            &:hover {
+                cursor: pointer;
+                color: var(--hover-color);
+            }
+        }
+
+        &[state="checked"] {
+            [marker] {
+                font-size: 1.6rem;
+                &::before {
+                    content: "×";
+                }
+            }
+        }
+
+        &[disabled] {
+            background-color: rgba(0, 0, 0, 0);
+            border-color: var(--border-low);
+        }
+    }
+}

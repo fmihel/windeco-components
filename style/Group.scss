@@ -1,0 +1,22 @@
+@mixin define() {
+    .group {
+        border: 1px solid var(--border);
+        border-radius: 0.25rem;
+        margin-bottom: 0.5rem;
+        padding: 1rem;
+
+        > [caption] {
+            display: flex;
+            align-items: center;
+
+            padding-bottom: 1rem;
+
+            background-color: var(--bg-low);
+            color: var(--color-high);
+        }
+        > [content] {
+            
+        }
+        
+    }
+}

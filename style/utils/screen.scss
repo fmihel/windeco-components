@@ -1,0 +1,37 @@
+@use "sass:map";
+@use "sass:meta";
+@use "sass:color";
+@use "sass:list";
+
+$names: (
+    "small": 500px,
+    "middle": 700px,
+    "large": 900px,
+
+    "sm": 576px,
+    "md": 768px,
+    "lg": 992px,
+    "xl": 1200px,
+    "xxl": 1400px
+);
+
+@mixin less-than($name) {
+    @each $key, $width in $names {
+        @if ($name == $key) {
+            @media screen and (width <= $width) {
+                @content;
+            }
+        }
+    }
+}
+
+@mixin more-than($name) {
+    @each $key, $width in $names {
+        @if ($name == $key) {
+            @media screen and (width > $width) {
+                @content;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,31 @@
+@mixin define() {
+    .edit {
+        display: block;
+        width: 100%; /* Чтобы растянуть на всю ширину родителя */
+        box-sizing: border-box; /* Чтобы padding не увеличивал общую ширину */
+        
+        min-height: var(--ctrl);
+
+        //ont-size: 1.2rem;
+        text-indent: var(--ident);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+
+        color: var(--color-high);
+        // box-shadow: inset 2px 2px 1px 0px #91919160;
+        background-color: var(--edit);
+
+        outline: 0px solid rgba(0, 0, 0, 0);
+        &:focus {
+            outline: 2px solid var(--outline);
+        }
+        &[disabled] {
+            background-color: rgba(0, 0, 0, 0);
+            border-color: var(--border-low);
+            // border-radius: 0px;
+            // border-top-color: rgba(0,0,0,0);
+            // border-left-color: rgba(0,0,0,0);
+            // border-right-color: rgba(0,0,0,0);
+        }
+    }
+}

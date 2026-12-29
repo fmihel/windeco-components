@@ -1,0 +1,45 @@
+@use "sass:map";
+@use "sass:meta";
+@use "sass:color";
+@use "sass:list";
+
+$classes: ("primary", "secondary", "success", "danger", "warning", "info");
+
+// use:  @include color.define() using($class)
+@mixin define($and: "&") {
+    @each $class in $classes {
+        @if ($and== "&") {
+            &.#{$class} {
+                @content ($class);
+            }
+        } @else {
+            .#{$class} {
+                @content ($class);
+            }
+        }
+    }
+}
+
+@include define("") using($class) {
+    background-color: var(--#{$class}) !important;
+    color: var(--#{$class}-color);
+
+    &.flat,
+    &[flat] {
+        background-color: rgba(0, 0, 0, 0) !important;
+        color: var(--#{$class});
+    }
+}
+
+// @each $class in $classes {
+//     .#{$class} {
+//         background-color: var(--#{$class}) !important;
+//         color: var(--#{$class}-color);
+
+//         &.flat,
+//         &[flat] {
+//             background-color: rgba(0, 0, 0, 0) !important;
+//             color: var(--#{$class});
+//         }
+//     }
+// }

@@ -1,0 +1,14 @@
+@mixin define() {
+    .comment {
+        // border: 1px dashed var(--danger);
+        font-size: 0.7rem;
+        &[labeled]{
+            margin-left: calc(10rem + var(--gap));
+        }
+        padding-bottom: var(--ident);
+        padding-left: var(--ident);
+        margin-bottom: var(--gap);
+
+        
+    }
+}

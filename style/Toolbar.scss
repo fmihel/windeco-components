@@ -1,0 +1,16 @@
+
+@mixin define(){
+    .toolbar{
+        min-height: var(--size);
+
+        display: flex;
+        align-items: center;
+        
+        padding-left: calc(var(--gap) * 2);
+        
+        >[caption]{
+            flex:1 1 auto;
+        }
+        
+    }
+}
