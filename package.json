@@ -1,35 +1,40 @@
 {
-    "name": "windeco-components",
-    "version": "3.0.0",
-    "description": "React components library for windeco corporate web apps. Loaded from GitHub repo and used as part of application (no npm publish).",
-    "private": true,
-    "license": "MIT",
-    "main": "./jsx/index.js",
-    "scripts": {
-        "dev": "webpack serve --mode development --config webpack.config.js",
-        "start": "npm run dev",
-        "build": "webpack --mode production --config webpack.config.js"
-    },
-    "dependencies": {
-        "@fortawesome/fontawesome-svg-core": "^6.6.0",
-        "@fortawesome/free-solid-svg-icons": "^6.6.0",
-        "@fortawesome/react-fontawesome": "^0.2.2",
-        "react": "^18.3.1",
-        "react-dom": "^18.3.1",
-        "react-router-dom": "^6.26.2"
-    },
-    "devDependencies": {
-        "@babel/core": "^7.25.2",
-        "@babel/preset-env": "^7.25.4",
-        "@babel/preset-react": "^7.24.7",
-        "babel-loader": "^9.2.1",
-        "css-loader": "^7.1.2",
-        "html-webpack-plugin": "^5.6.0",
-        "sass": "^1.79.4",
-        "sass-loader": "^16.0.1",
-        "style-loader": "^4.0.0",
-        "webpack": "^5.95.0",
-        "webpack-cli": "^5.1.4",
-        "webpack-dev-server": "^5.1.0"
-    }
+  "name": "windeco-components",
+  "version": "3.0.0",
+  "description": "React components library for windeco corporate web apps. Loaded from GitHub repo and used as part of application (no npm publish).",
+  "private": true,
+  "license": "MIT",
+  "main": "./jsx/index.js",
+  "scripts": {
+    "dev": "webpack serve --mode development --config webpack.config.js",
+    "start": "npm run dev",
+    "build": "webpack --mode production --config webpack.config.js"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^6.6.0",
+    "@fortawesome/free-solid-svg-icons": "^6.6.0",
+    "@fortawesome/react-fontawesome": "^0.2.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.4",
+    "@babel/preset-react": "^7.24.7",
+    "babel-loader": "^9.2.1",
+    "css-loader": "^7.1.2",
+    "eslint": "^8.23.1",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-import-resolver-webpack": "^0.13.2",
+    "eslint-plugin-import": "^2.26.0",
+    "eslint-plugin-react": "^7.31.8",
+    "html-webpack-plugin": "^5.6.0",
+    "sass": "^1.79.4",
+    "sass-loader": "^16.0.1",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.95.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0"
+  }
 }

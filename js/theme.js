@@ -89,4 +89,5 @@ class Theme {
     }
 }
 
-export default new Theme();
+let theme = new Theme();
+export {theme};
