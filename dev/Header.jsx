@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-import theme from '../js/theme.js';
+import { theme } from '../js/theme.js';
 import { FastIcon } from '../jsx/FastIcon.jsx';
 import { fiSun } from '../icons/Sun.js';
 import { fiMoon } from '../icons/Moon.js';
 
 import pages from './pages.js';
+import { Storage } from './common/Storage.js';
 
 /**
  * Верхняя панель отладочного приложения:
@@ -15,7 +16,7 @@ import pages from './pages.js';
  */
 function Header() {
     const navigate = useNavigate();
-    const location = useLocation();
+    const location = useLocation('');
 
     const [currentTheme, setCurrentTheme] = useState(theme.get());
 
@@ -26,7 +27,7 @@ function Header() {
     };
 
     const toggleTheme = () => {
-        theme.toggle();
+        Storage.theme(theme.toggle());
     };
 
     const entries = Object.entries(pages);

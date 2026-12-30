@@ -6,9 +6,10 @@
   "license": "MIT",
   "main": "./jsx/index.js",
   "scripts": {
-    "dev": "webpack serve --mode development --config webpack.config.js",
-    "start": "npm run dev",
-    "build": "webpack --mode production --config webpack.config.js"
+    "run": "npm run _dev",
+    "build": "webpack --mode production --config webpack.config.js",
+    "------------":"",
+    "_dev": "webpack serve --mode development --config webpack.config.js"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.6.0",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
+    "@babel/eslint-parser": "^7.29.20",
     "@babel/preset-env": "^7.25.4",
     "@babel/preset-react": "^7.24.7",
     "babel-loader": "^9.2.1",

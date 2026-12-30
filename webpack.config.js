@@ -32,7 +32,32 @@ module.exports = (env, argv) => {
                     use: [
                         'style-loader',
                         'css-loader',
-                        'sass-loader',
+                        {
+                            loader: 'sass-loader',
+                            options: {
+                                // Проброс @debug/@warn из Sass в терминал.
+                                // По умолчанию sass-loader отправляет их в вебпаковский
+                                // infra-логгер (уровень 'info'), поэтому @debug не виден.
+                                sassOptions: {
+                                    logger: {
+                                        debug: (message, { span } = {}) => {
+                                            const where = span && span.url
+                                                ? `${span.url}:${span.start.line + 1}`
+                                                : '';
+                                            // eslint-disable-next-line no-console
+                                            console.log(`[SASS] ${where} ${message}`);
+                                        },
+                                        warn: (message, { span } = {}) => {
+                                            const where = span && span.url
+                                                ? `${span.url}:${span.start.line + 1}`
+                                                : '';
+                                            // eslint-disable-next-line no-console
+                                            console.warn(`[SASS] ${where} ${message}`);
+                                        },
+                                    },
+                                },
+                            },
+                        },
                     ],
                 },
             ],

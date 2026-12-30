@@ -1,0 +1,18 @@
+{
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+
+    "eslint.enable": true,
+    "eslint.run": "onSave",
+    "eslint.useFlatConfig": false,
+    "eslint.codeActionsOnSave.mode": "all",
+    "eslint.validate": [
+        "javascript",
+        "javascriptreact"
+    ],
+    
+    "breadcrumbs.enabled": true,
+    "files.eol": "\r\n"
+
+}

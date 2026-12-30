@@ -44,6 +44,8 @@ class Theme {
         }
 
         this.set(theme);
+
+        return this.get();
     }
 
     set(theme) {
@@ -89,5 +91,6 @@ class Theme {
     }
 }
 
-let theme = new Theme();
-export {theme};
+const theme = new Theme();
+
+export { theme };

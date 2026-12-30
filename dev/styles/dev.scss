@@ -1,5 +1,13 @@
 @use './dev-header.scss';
 // Стили отладочного приложения (не входят в библиотеку)
+
+body{
+    padding: 0px;
+    margin: 0px;
+    overflow: hidden;
+
+}
+
 .dev-app {
     display: flex;
     flex-direction: column;
@@ -12,6 +20,8 @@
 .dev-content {
     flex: 1;
     padding: 1.5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .dev-page {

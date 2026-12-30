@@ -10,7 +10,7 @@ import pages from './pages.js';
  */
 function App() {
     const entries = Object.entries(pages);
-    
+
     return (
         <div className="dev-app">
             <Header />

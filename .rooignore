@@ -1,0 +1,21 @@
+# Жесткое исключение всего содержимого тяжелых директорий (во всем проекте) 
+
+node_modules/
+.idea/
+.vscode/
+dist/
+build/
+.gigacode_vsc/
+out/
+.venv/
+venv/
+media/
+fonts/
+
+# Исключение по типам файлов во всех подпапках
+*.log
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.gif
