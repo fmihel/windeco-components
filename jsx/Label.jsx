@@ -1,6 +1,5 @@
 import React from 'react';
 import prepareAttr from './js/prepareAttr';
-// import setAttrPure from './js/setAttrPure';
 
 function Label({
     forId,

@@ -100,4 +100,4 @@ function Edit({
     );
 }
 
-export default Edit;
+export { Edit };

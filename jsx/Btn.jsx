@@ -42,4 +42,4 @@ function Btn({
     );
 }
 
-export default Btn;
+export { Btn };

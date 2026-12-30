@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import Btn from './Btn.jsx';
+import { Btn } from './Btn.jsx';
 import prepareAttr from './js/prepareAttr.js';
 // import { profile } from '../js/profile.js';
 
@@ -77,4 +77,4 @@ function Btns({
     );
 }
 
-export default Btns;
+export { Btns };

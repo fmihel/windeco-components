@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import setAttrPure from './js/setAttrPure';
 import prepareAttr from './js/prepareAttr';
 
 function Group({

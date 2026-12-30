@@ -1,6 +1,7 @@
 import IndexPage from './pages/IndexPage.jsx';
 import { BtnPage } from './pages/Btn/BtnPage.jsx';
 import { FastIconPage } from './pages/FastIcon/FastIconPage.jsx';
+import { EditPage } from './pages/Edit/EditPage.jsx';
 
 /**
  * Карта роутов отладочного приложения.
@@ -26,6 +27,10 @@ const pages = {
         caption: 'FastIcon',
         ReactComponent: FastIconPage,
     },
+    '/edit': {
+        caption: 'Edit',
+        ReactComponent: EditPage,
+    },
 };
 
-export default pages;
+export { pages };

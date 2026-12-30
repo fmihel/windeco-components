@@ -1,0 +1,5 @@
+@use '../../../style/Edit.scss';
+@use '../../../style/Description.scss';
+
+@include Edit.define();
+@include Description.define();

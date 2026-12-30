@@ -6,7 +6,7 @@ import { FastIcon } from '../jsx/FastIcon.jsx';
 import { fiSun } from '../icons/Sun.js';
 import { fiMoon } from '../icons/Moon.js';
 
-import pages from './pages.js';
+import { pages } from './pages.js';
 import { Storage } from './common/Storage.js';
 
 /**
