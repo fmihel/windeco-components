@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { faStar, faPrint, faDownload } from '@fortawesome/free-solid-svg-icons';
 
-import Btn from '../../jsx/Btn.jsx';
-import Btns from '../../jsx/Btns.jsx';
-
+import Btn from '../../../jsx/Btn.jsx';
+import Btns from '../../../jsx/Btns.jsx';
+import './styles.scss';
 /**
  * Страница отладки компонента ./jsx/Btn.jsx
  */
@@ -65,4 +65,4 @@ function BtnPage() {
     );
 }
 
-export default BtnPage;
+export { BtnPage };

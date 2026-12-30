@@ -1,6 +1,6 @@
 import IndexPage from './pages/IndexPage.jsx';
-import BtnPage from './pages/BtnPage.jsx';
-import FastIconPage from './pages/FastIconPage.jsx';
+import { BtnPage } from './pages/Btn/BtnPage.jsx';
+import { FastIconPage } from './pages/FastIcon/FastIconPage.jsx';
 
 /**
  * Карта роутов отладочного приложения.

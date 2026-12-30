@@ -1,19 +1,20 @@
 import React, { useState } from 'react';
 
-import { FastIcon } from '../../jsx/FastIcon.jsx';
+import { FastIcon } from '../../../jsx/FastIcon.jsx';
 
-import { fiCaretDown } from '../../icons/CaretDown.js';
-import { fiChevronLeft } from '../../icons/ChevronLeft.js';
-import { fiCloudDownloadAlt } from '../../icons/CloudDownloadAlt.js';
-import { fiDownload } from '../../icons/Download.js';
-import { fiEllipsisH } from '../../icons/EllipsisH.js';
-import { fiExternalLinkAlt } from '../../icons/ExternalLinkAlt.js';
-import { fiExternalLinkSquareAlt } from '../../icons/ExternalLinkSquareAlt.js';
-import { fiPrint } from '../../icons/Print.js';
-import { fiShare } from '../../icons/Share.js';
-import { fiStar } from '../../icons/Star.js';
-import { fiSun } from '../../icons/Sun.js';
-import { fiMoon } from '../../icons/Moon.js';
+import { fiCaretDown } from '../../../icons/CaretDown.js';
+import { fiChevronLeft } from '../../../icons/ChevronLeft.js';
+import { fiCloudDownloadAlt } from '../../../icons/CloudDownloadAlt.js';
+import { fiDownload } from '../../../icons/Download.js';
+import { fiEllipsisH } from '../../../icons/EllipsisH.js';
+import { fiExternalLinkAlt } from '../../../icons/ExternalLinkAlt.js';
+import { fiExternalLinkSquareAlt } from '../../../icons/ExternalLinkSquareAlt.js';
+import { fiPrint } from '../../../icons/Print.js';
+import { fiShare } from '../../../icons/Share.js';
+import { fiStar } from '../../../icons/Star.js';
+import { fiSun } from '../../../icons/Sun.js';
+import { fiMoon } from '../../../icons/Moon.js';
+import './styles.scss';
 
 const icons = {
     CaretDown: fiCaretDown,
@@ -83,4 +84,4 @@ function FastIconPage() {
     );
 }
 
-export default FastIconPage;
+export { FastIconPage };

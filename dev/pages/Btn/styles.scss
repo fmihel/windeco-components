@@ -1,0 +1,5 @@
+@use '../../../style/Btn.scss';
+@use '../../../style/Btns.scss';
+
+@include Btn.define();
+@include Btns.define();
